@@ -23,9 +23,9 @@ or just by describing the intent — *"quero validar se o Stripe consegue emitir
 1. **Language** — it asks which language to work in. Everything you read afterwards is in that language.
 2. **Scope** — what the tool is and the single core action that would prove it usable. Answer with the target stack if the POC will land in an existing codebase.
 3. **Research** — the tool is researched against fixed axes: how to connect, how to call the core feature, where to try it safely.
-4. **Manual checklist** — `MANUAL-SETUP.md` lists what only you can do (create the account, generate the key) and which `.env` key each item produces. Work through it while the rest is built.
+4. **Manual checklist** — `docs/internal/MANUAL-SETUP.md` lists what only you can do (create the account, generate the key) and which `.env` key each item produces. Work through it while the rest is built.
 5. **Build and run** — the flows are written, the viewer is scaffolded, and the POC is actually executed. A step that needs a credential you haven't provided stops as `blocked` rather than pretending.
-6. **Verdict** — `findings.md` (is it usable) and `LEARNINGS.md` (what would have made this run faster).
+6. **Verdict and hand-off** — two shareable documents in `docs/shared/`: `FINDINGS.md` (is it usable, validated action by action) and `INTEGRATION.md` (how to build it for real, each claim marked real / sandbox / spec). One internal file in `docs/internal/`: `LEARNINGS.md` (what would have made this run faster). Forward `README.md` + `docs/shared/`; keep `docs/internal/`.
 
 ### Running the POC yourself
 
@@ -35,7 +35,7 @@ npm install
 npm run poc          # → http://localhost:5180
 ```
 
-Fill `.env` first — `MANUAL-SETUP.md` says which keys, `.env.example` documents them all.
+Fill `.env` first — `docs/internal/MANUAL-SETUP.md` says which keys, `.env.example` documents them all.
 
 ## The viewer
 
@@ -67,6 +67,6 @@ One local page, no build step. Every step is executed against the real API from 
 
 ## Notes
 
-Each POC keeps its own `LEARNINGS.md`, and it stays with that POC. Lessons are never carried across tools: two APIs that look alike fail differently, and an inherited claim reads like evidence when it is a guess.
+Each POC keeps its own `docs/internal/LEARNINGS.md`, and it stays with that POC. Lessons are never carried across tools: two APIs that look alike fail differently, and an inherited claim reads like evidence when it is a guess.
 
 If a POC needs a credential *file* rather than a key — a service-account JSON, a `.pem`, a `.p12` — add it to that POC's `.gitignore` as soon as you download it.
