@@ -45,7 +45,12 @@ One local page, no build step. Every step is executed against the real API from 
 - **Fixtures** — sample inputs (a photo, a PDF, a payload) render inline, and *Replace…* swaps in a local file without touching the one the POC shipped with.
 - **Readable responses** — JSON renders as a navigable tree, including payloads nested as a JSON string inside a field, which is how MCP and other RPC-style APIs answer.
 - **Files involved** — the code path a step flows through, route → controller → service, opening in your editor.
-- **Environment switch** — when the POC declares more than one, switching re-points the calls and resets the run.
+- **Body | Headers tabs** — the request card (open by default) and the response card each split body and headers into horizontal tabs, with item counts.
+- **The real request, even for handlers** — after a run, a handler step shows the request it actually sent (redacted), and recorded requests and responses come back after a page reload.
+- **Failures explain themselves** — a step that expected a file and got an error shows the reason and the JSON, not `[object Object]`; handlers return the state that explains the failure.
+- **Steps gate on dependency** — inferred from captured variables (previous step for handlers), or declared with `dependsOn` / `after`; one failure doesn't lock independent steps.
+- **Bottom dock** — collapsible drawers for webhook events and live logs (every outgoing call, polling attempt and error, secrets masked), with the count and the latest entry visible while closed.
+- **Environment switch** — when the POC declares more than one, switching archives the current run to `archive/<env>-<timestamp>/`, re-points the calls and resets the run.
 - **Reset** — clears recorded outputs and returns every request to what `steps.json` declares.
 
 ## `.env` keys worth knowing
