@@ -21,7 +21,7 @@ or just by describing the intent — *"quero validar se o Stripe consegue emitir
 ### What happens
 
 1. **Language** — it asks which language to work in. Everything you read afterwards is in that language.
-2. **Scope** — what the tool is and the single core action that would prove it usable. Answer with the target stack if the POC will land in an existing codebase.
+2. **Scope and objectives** — what the tool is, then a short list of objectives to select: the ones you named in the prompt come first, the rest are proposed from the tool's docs, with "All of the above" and a free-text option to add your own. The selection is recorded in the POC's `README.md` and drives the flows and the verdict. Answer with the target stack if the POC will land in an existing codebase.
 3. **Research** — the tool is researched against fixed axes: how to connect, how to call the core feature, where to try it safely.
 4. **Manual checklist** — `docs/internal/MANUAL-SETUP.md` lists what only you can do (create the account, generate the key) and which `.env` key each item produces. Work through it while the rest is built.
 5. **Build and run** — the flows are written, the viewer is scaffolded, and the POC is actually executed. A step that needs a credential you haven't provided stops as `blocked` rather than pretending.
